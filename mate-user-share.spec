@@ -10,7 +10,8 @@ Version:	1.28.0
 Release:	1
 License:	GPL v2+
 Group:		X11/Applications
-Source0:	https://pub.mate-desktop.org/releases/1.28/%{name}-%{version}.tar.xz
+#Source0Download: https://github.com/mate-desktop/mate-user-share/releases
+Source0:	https://github.com/mate-desktop/mate-user-share/releases/download/v%{version}/%{name}-%{version}.tar.xz
 # Source0-md5:	5ad96ec7a0f63ee1e248d68544172fb7
 URL:		https://github.com/mate-desktop/mate-user-share
 %{?with_caja:BuildRequires:	caja-devel >= 1.17.1}
@@ -38,10 +39,10 @@ Requires:	apache-mod_authz_groupfile >= 2.2
 Requires:	apache-mod_authz_user >= 2.2
 Requires:	apache-mod_dav >= 2.2
 Requires:	apache-mod_dnssd >= 0.6
-Requires:	glib2 >= 1:2.50.0
-Requires:	gtk+3 >= 3.22
-Requires:	libnotify >= 0.7.0
-%{?with_bluetooth:Requires:	mate-bluetooth-libs >= 1.2.0}
+Requires:	glib2%{?_isa} >= 1:2.50.0
+Requires:	gtk+3%{?_isa} >= 3.22
+Requires:	libnotify%{?_isa} >= 0.7.0
+%{?with_bluetooth:Requires:	mate-bluetooth-libs%{?_isa} >= 1.2.0}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -58,8 +59,8 @@ użytkownika dostępny dla każdego.
 Summary:	Share extension for Caja (MATE file manager)
 Summary(pl.UTF-8):	Rozszerzenie współdzielenia plików dla zarządcy plików Caja
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
-Requires:	caja >= 1.17.1
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	caja%{?_isa} >= 1.17.1
 
 %description -n caja-extension-user-share
 Share (user-level file sharing) extension for Caja (MATE file
@@ -126,6 +127,6 @@ rm -rf $RPM_BUILD_ROOT
 %if %{with caja}
 %files -n caja-extension-user-share
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/caja/extensions-2.0/libcaja-user-share.so
+%{_libdir}/caja/extensions-2.0/libcaja-user-share.so
 %{_datadir}/caja/extensions/libcaja-user-share.caja-extension
 %endif
